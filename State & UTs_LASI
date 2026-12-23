@@ -1,0 +1,289 @@
+<!-- BLOGGER: LASI Wave 1 Dashboard — Pages → New Page → HTML view -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.nka-dash*{box-sizing:border-box;margin:0;padding:0;}
+.nka-dash{font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.7;color:#333;background:#fff;}
+.nka-dash a{color:#2a5298;text-decoration:none;}
+.nka-dash a:hover{text-decoration:underline;color:#1a3a78;}
+
+/* TOP BAR */
+.nka-dash .d-topbar{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 1rem;}
+.nka-dash .d-topbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:48px;}
+.nka-dash .d-crumb{font-size:.8rem;color:#888;}
+.nka-dash .d-crumb a{color:#2a5298;}
+.nka-dash .d-back{font-size:.8rem;color:#2a5298;}
+
+/* LAYOUT */
+.nka-dash .d-layout{max-width:1100px;margin:0 auto;padding:2.5rem 1rem 4rem;}
+
+/* HEADER */
+.nka-dash .d-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#888;margin-bottom:.4rem;}
+.nka-dash .d-title{font-family:"Source Serif 4",Georgia,serif;font-size:2rem;font-weight:400;color:#1a1a1a;line-height:1.25;margin-bottom:.75rem;}
+.nka-dash .d-standfirst{font-size:1rem;color:#444;line-height:1.8;margin-bottom:1.75rem;padding-bottom:1.5rem;border-bottom:1px solid #d0d0d0;}
+.nka-dash .d-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.nka-dash .d-meta span{font-size:.72rem;padding:.15rem .55rem;border:1px solid #ddd;color:#666;background:#fafafa;}
+
+/* HEADINGS */
+.nka-dash h2.d-h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;font-weight:400;color:#1a1a1a;margin:2.75rem 0 .4rem;}
+.nka-dash h3.d-h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;font-weight:600;color:#1a1a1a;margin:1.75rem 0 .35rem;}
+.nka-dash .d-secnum{color:#2a5298;font-weight:400;margin-right:.35rem;}
+
+/* BODY */
+.nka-dash .d-p{font-size:.95rem;color:#333;line-height:1.85;margin-bottom:1rem;}
+.nka-dash .d-p:last-child{margin-bottom:0;}
+.nka-dash .d-list{font-size:.95rem;color:#333;line-height:1.85;margin:0 0 1rem 1.15rem;}
+.nka-dash .d-list li{margin-bottom:.35rem;}
+
+/* STAT CARDS */
+.nka-dash .d-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0 1.75rem;}
+.nka-dash .d-stat{border:1px solid #e0e0e0;background:#fafafa;padding:1.1rem 1.15rem;text-align:left;}
+.nka-dash .d-stat-num{font-family:"Source Serif 4",Georgia,serif;font-size:1.7rem;font-weight:600;color:#2a5298;line-height:1.15;margin-bottom:.25rem;}
+.nka-dash .d-stat-label{font-size:.78rem;color:#666;line-height:1.5;}
+.nka-dash .d-stat-sub{font-size:.72rem;color:#999;margin-top:.25rem;}
+
+/* NOTE */
+.nka-dash .d-note{background:#f5f7fb;border:1px solid #c5d3f0;border-left:3px solid #2a5298;padding:.85rem 1rem;margin:1rem 0 1.25rem;font-size:.88rem;color:#333;line-height:1.7;}
+.nka-dash .d-note strong{color:#1a1a1a;}
+.nka-dash .d-note .d-note-label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#2a5298;margin-bottom:.3rem;}
+
+/* TABLE */
+.nka-dash .d-table{width:100%;border-collapse:collapse;margin:.75rem 0 1.5rem;font-size:.85rem;}
+.nka-dash .d-table th{text-align:left;font-weight:600;color:#1a1a1a;background:#f5f7fb;border-bottom:1px solid #d0d0d0;padding:.55rem .7rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;}
+.nka-dash .d-table td{border-bottom:1px solid #ebebeb;padding:.55rem .7rem;color:#333;vertical-align:top;line-height:1.6;}
+.nka-dash .d-table tr:last-child td{border-bottom:none;}
+.nka-dash .d-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",Consolas,monospace;font-size:.82rem;color:#2a5298;}
+
+/* INLINE CODE */
+.nka-dash .d-inline{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.84em;background:#f2f4f7;border:1px solid #e3e6ec;padding:.05rem .35rem;color:#2b2f36;}
+
+/* BAR CHART (pure CSS) */
+.nka-dash .d-chart{margin:1rem 0 1.75rem;border:1px solid #e8e8e8;background:#fafafa;padding:1.25rem;}
+.nka-dash .d-chart-title{font-size:.8rem;font-weight:600;color:#1a1a1a;margin-bottom:1rem;}
+.nka-dash .d-bar-row{display:grid;grid-template-columns:150px 1fr 80px;gap:.75rem;align-items:center;margin-bottom:.6rem;}
+.nka-dash .d-bar-label{font-size:.8rem;color:#555;}
+.nka-dash .d-bar-track{background:#e8ecf3;height:22px;position:relative;overflow:hidden;}
+.nka-dash .d-bar-fill{background:#2a5298;height:100%;transition:width .6s ease;}
+.nka-dash .d-bar-val{font-size:.78rem;color:#2a5298;text-align:right;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",Consolas,monospace;}
+
+/* PAGENAV */
+.nka-dash .d-pagenav{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid #d0d0d0;font-size:.85rem;}
+.nka-dash .d-pagenav a{color:#2a5298;}
+.nka-dash .d-pagenav .d-muted{color:#aaa;}
+
+@media(max-width:720px){
+  .nka-dash .d-stats{grid-template-columns:1fr;}
+  .nka-dash .d-title{font-size:1.6rem;}
+  .nka-dash .d-bar-row{grid-template-columns:110px 1fr 60px;}
+}
+</style>
+
+<div class="nka-dash">
+
+<!-- TOP BAR -->
+<div class="d-topbar">
+  <div class="d-topbar-inner">
+    <div class="d-crumb"><a href="https://nafeesath-k-a.github.io/Personal-website/">Resources &amp; Notes</a> &nbsp;/&nbsp; <a href="https://nafeesath-k-a.github.io/Personal-website/Lasi_beginners_guide.html">LASI Guide</a> &nbsp;/&nbsp; Wave 1 Dashboard</div>
+    <a class="d-back" href="https://nafeesath-k-a.github.io/Personal-website/Lasi_beginners_guide.html">&larr; Back to guide</a>
+  </div>
+</div>
+
+<div class="d-layout">
+
+  <div class="d-kicker">LASI &middot; Wave 1 (2017–18)</div>
+  <h1 class="d-title">LASI Wave 1 — Data Dashboard</h1>
+  <p class="d-standfirst">
+    A quick visual reference for what is inside the LASI Wave 1 release: how many households and
+    individuals were sampled, which modules exist, and the basic shape of the files you will
+    download. Numbers below are the published Wave 1 totals; always cross-check against the
+    official user guide that ships with your download.
+  </p>
+  <div class="d-meta">
+    <span>LASI Wave 1</span>
+    <span>2017–18</span>
+    <span>IIPS</span>
+    <span>Reference page</span>
+  </div>
+
+  <!-- 1. HEADLINE NUMBERS -->
+  <h2 class="d-h2"><span class="d-secnum">1.</span>Headline numbers</h2>
+  <p class="d-p">
+    LASI Wave 1 covered a nationally representative sample of adults aged 45 and above (and
+    their spouses, irrespective of age) across all states and union territories.
+  </p>
+
+  <div class="d-stats">
+    <div class="d-stat">
+      <div class="d-stat-num">~72,000</div>
+      <div class="d-stat-label">Households interviewed</div>
+      <div class="d-stat-sub">Wave 1, 2017–18</div>
+    </div>
+    <div class="d-stat">
+      <div class="d-stat-num">~72,000</div>
+      <div class="d-stat-label">Age-eligible individuals (45+)</div>
+      <div class="d-stat-sub">Core sample</div>
+    </div>
+    <div class="d-stat">
+      <div class="d-stat-num">~98,000</div>
+      <div class="d-stat-label">Total individual interviews</div>
+      <div class="d-stat-sub">Including spouses &lt; 45</div>
+    </div>
+  </div>
+
+  <div class="d-note">
+    <span class="d-note-label">Note</span>
+    <strong>These are the published Wave 1 totals.</strong> Your downloaded file may show slightly
+    different counts once you apply the survey weights or restrict to a module. Always report
+    the unweighted N alongside the weighted estimate, and check the user guide for the
+    official denominator of each module.
+  </div>
+
+  <!-- 2. MODULE-BY-MODULE COUNTS -->
+  <h2 class="d-h2"><span class="d-secnum">2.</span>Module-by-module counts</h2>
+  <p class="d-p">
+    The release is distributed as separate files. The table below lists the core modules in the
+    <strong>State &amp; UTs</strong> bundle and what each one covers. Counts are approximate
+    Wave 1 totals — use them as a sanity check when you load a file.
+  </p>
+
+  <table class="d-table">
+    <thead>
+      <tr><th>Module / file</th><th>Unit of observation</th><th>Approx. N</th><th>What it covers</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="d-inline">1_LASI_W1_HH_roster</span></td>
+        <td>Household member</td>
+        <td class="num">~3.5 lakh</td>
+        <td>Full roster of every member in each sampled household — age, sex, relationship to head, education, marital status.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">2_LASI_W1_Household_v4</span></td>
+        <td>Household</td>
+        <td class="num">~72,000</td>
+        <td>Household-level module: assets, consumption, housing, water/sanitation, household income.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">3_LASI_W1_Individual_v4</span></td>
+        <td>Individual (45+)</td>
+        <td class="num">~72,000</td>
+        <td>Core individual module: health, chronic conditions, functional limitations, cognition, work, pensions, social participation.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">4_LASI_W1_Biomarker</span></td>
+        <td>Individual</td>
+        <td class="num">~66,000</td>
+        <td>Physical measurements: height, weight, blood pressure, pulse, lung function (where collected).</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">5_LASI_W1_CV_memberfile</span></td>
+        <td>Individual</td>
+        <td class="num">~98,000</td>
+        <td>Cardiovascular module — member-level file covering heart-related conditions and risk factors.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">6_LASI_W1_CV_deathmemberfile</span></td>
+        <td>Deceased member</td>
+        <td class="num">~5,000</td>
+        <td>Death-member file: information on household members who died, cause and circumstances.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">LASI_W1_Community_data_AllstatesUTs_v4</span></td>
+        <td>Community / PSU</td>
+        <td class="num">~1,900</td>
+        <td>Community-level data: facilities, infrastructure, and contextual variables for each sampled area.</td>
+      </tr>
+      <tr>
+        <td><span class="d-inline">Data user guide_IIPS-LASI_All_states&amp;UTs</span></td>
+        <td>—</td>
+        <td class="num">—</td>
+        <td>The official user guide. Read this first — it documents IDs, weights, and module structure.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 3. VISUAL: RELATIVE SIZES -->
+  <h2 class="d-h2"><span class="d-secnum">3.</span>Relative size of the core files</h2>
+  <p class="d-p">
+    A quick visual of how the core modules compare in row count. The household roster is the
+    largest file because it lists every member of every sampled household; the individual and
+    household modules are roughly one row per household / per age-eligible respondent.
+  </p>
+
+  <div class="d-chart">
+    <div class="d-chart-title">Approximate rows per core module (Wave 1)</div>
+
+    <div class="d-bar-row">
+      <div class="d-bar-label">HH roster</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:100%"></div></div>
+      <div class="d-bar-val">~3.5 L</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">Individual</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:21%"></div></div>
+      <div class="d-bar-val">~72 K</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">Household</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:21%"></div></div>
+      <div class="d-bar-val">~72 K</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">Biomarker</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:19%"></div></div>
+      <div class="d-bar-val">~66 K</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">CV member file</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:28%"></div></div>
+      <div class="d-bar-val">~98 K</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">CV death file</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:2%"></div></div>
+      <div class="d-bar-val">~5 K</div>
+    </div>
+    <div class="d-bar-row">
+      <div class="d-bar-label">Community data</div>
+      <div class="d-bar-track"><div class="d-bar-fill" style="width:1%"></div></div>
+      <div class="d-bar-val">~1.9 K</div>
+    </div>
+  </div>
+
+  <!-- 4. HOW THE FILES LINK -->
+  <h2 class="d-h2"><span class="d-secnum">4.</span>How the files link together</h2>
+  <p class="d-p">
+    The modules are linked by a small set of identifiers. Getting the merge right is the single
+    most common source of beginner errors, so it is worth understanding the hierarchy before
+    you start.
+  </p>
+  <ul class="d-list">
+    <li><strong>Household ID</strong> — identifies the sampled household. Present in the household module, the roster, and (as a household-level key) in the individual module.</li>
+    <li><strong>Person / member ID</strong> — identifies an individual within the household. Present in the roster, individual module, biomarker, and CV member file.</li>
+    <li><strong>PSU / strata</strong> — the sampling design variables. Needed for any weighted or design-correct analysis (<span class="d-inline">svyset</span> in Stata, <span class="d-inline">as_survey_design</span> in R).</li>
+  </ul>
+  <div class="d-note">
+    <span class="d-note-label">Tip</span>
+    Before merging, check the user guide for the exact ID variable names and the expected
+    merge cardinality (1:1, 1:m). A merge that silently drops rows is much harder to debug
+    than one that errors.
+  </div>
+
+  <!-- 5. WHAT THIS PAGE DOES NOT COVER -->
+  <h2 class="d-h2"><span class="d-secnum">5.</span>What this page does not cover</h2>
+  <p class="d-p">
+    This is a quick-reference dashboard, not a substitute for the official documentation.
+    In particular, it does not cover: the sampling design in detail, the weighting scheme,
+    variable-level codebooks, or wave-to-wave comparability. For those, see the
+    <a href="https://nafeesath-k-a.github.io/Personal-website/Lasi_beginners_guide.html">LASI Beginner's Guide</a>
+    and the official user guide that ships with your download.
+  </p>
+
+  <div class="d-pagenav">
+    <a href="https://nafeesath-k-a.github.io/Personal-website/Lasi_beginners_guide.html">&larr; Back to the LASI guide</a>
+    <a href="https://nafeesath-k-a.github.io/Personal-website/">All Resources &amp; Notes</a>
+  </div>
+
+</div>
+
+</div>
