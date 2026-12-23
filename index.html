@@ -166,6 +166,40 @@
 @media(max-width:720px){
   .nka .nka-entry-link{grid-template-columns:80px 1fr;gap:1rem;}
 }
+
+
+
+
+/* Conference organising institutions */
+.nka-pub-organiser {
+  margin-top: 5px;
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: #687587;
+}
+
+.nka-pub-organiser::before {
+  content: "Organisers: ";
+  font-weight: 600;
+  color: #46566b;
+}
+
+/* Conference mode */
+.nka-pub-mode {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #edf3f7;
+  color: #45677f;
+  font-size: 0.82em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+  
+
+  
 </style>
 
 <div class="nka">
@@ -451,39 +485,68 @@
         </div>
       </div>
 
-      <div class="nka-pub-section-head">Conference Presentations</div>
+    
+<div class="nka-pub-section-head">Conference Presentations</div>
 
-      <div class="nka-entries">
+<div class="nka-entries">
 
-        <div class="nka-entry">
-          <div class="nka-entry-year">2026</div>
-          <div>
-            <div class="nka-pub-title">Adult Children's Cohabitation Patterns, Gender Composition, and Parental Well-being</div>
-            <div class="nka-pub-authors"><em>Nafeesath K A, Arvind Kumar Pandey </em></div>
-            <div class="nka-pub-venue">DemARS 2026 Annual International Research Symposium, Department of Demography, University of Colombo, Sri Lanka December 9, 2026.</div>
-          </div>
-        </div>
-
-        <div class="nka-entry">
-          <div class="nka-entry-year">2026</div>
-          <div>
-            <div class="nka-pub-title">Urban Housing Insecurity Among Internal Migrants from Kerala in Chennai: Mobility, Risk, and Protection Gaps</div>
-            <div class="nka-pub-authors"><em>Nafeesath K A</em></div>
-            <div class="nka-pub-venue">National Conference: <em>&ldquo;From Push to Pull: Unveiling the Realities of Migration 2026&rdquo;</em>, MSSW, Chennai, March 9, 2026.</div>
-          </div>
-        </div>
-
-        <div class="nka-entry">
-          <div class="nka-entry-year">2025</div>
-          <div>
-            <div class="nka-pub-title">Highly Educated but Out of Work: Migration&rsquo;s Contradictory Effects on Women in Kerala</div>
-            <div class="nka-pub-authors"><em>Nafeesath K A, Archana K Roy </em></div>
-            <div class="nka-pub-venue">5th Annual International Migration Conference, IIMAD &amp; ICWA, November 17&ndash;18, 2025.</div>
-          </div>
-        </div>
-
+  <div class="nka-entry">
+    <div class="nka-entry-year">2026</div>
+    <div>
+      <div class="nka-pub-title">
+        Title: Adult Children's Cohabitation Patterns, Gender Composition, and Parental Well-being
+      </div>
+      <div class="nka-pub-authors">
+        <em>Nafeesath K A, Arvind Kumar Pandey</em>
+      </div>
+      <div class="nka-pub-venue">
+        DemARS 2026 Annual International Research Symposium on Population and Sustainable Development, 9 December 2026.
+      </div>
+      <div class="nka-pub-organiser">
+        Organised by the Department of Demography, Faculty of Arts, University of Colombo, Sri Lanka, in collaboration with the United Nations Population Fund (UNFPA).
+        <span class="nka-pub-mode">Hybrid mode</span>
       </div>
     </div>
+  </div>
+
+  <div class="nka-entry">
+    <div class="nka-entry-year">2026</div>
+    <div>
+      <div class="nka-pub-title">
+        Title: Urban Housing Insecurity Among Internal Migrants from Kerala in Chennai: Mobility, Risk, and Protection Gaps
+      </div>
+      <div class="nka-pub-authors">
+        <em>Nafeesath K A</em>
+      </div>
+      <div class="nka-pub-venue">
+        National Conference: <em>&ldquo;From Push to Pull: Unveiling the Realities of Migration 2026&rdquo;</em>, 9 March 2026.
+      </div>
+      <div class="nka-pub-organiser">
+        Organised by Madras School of Social Work (MSSW), Chennai.
+      </div>
+    </div>
+  </div>
+
+  <div class="nka-entry">
+    <div class="nka-entry-year">2025</div>
+    <div>
+      <div class="nka-pub-title">
+        Title: Highly Educated but Out of Work: Migration's Contradictory Effects on Women in Kerala
+      </div>
+      <div class="nka-pub-authors">
+        <em>Nafeesath K A, Archana K Roy</em>
+      </div>
+      <div class="nka-pub-venue">
+        5th Annual International Migration Conference, 17–18 November 2025.
+      </div>
+      <div class="nka-pub-organiser">
+        Organised by IIMAD and ICWA.
+      </div>
+    </div>
+  </div>
+
+</div>
+
 
     <!-- RESEARCH -->
     <div class="nka-page-content" id="page-research">
